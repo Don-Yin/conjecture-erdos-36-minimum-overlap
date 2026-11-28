@@ -1,13 +1,13 @@
 File          : certificates/refined.json
-SHA-256       : b1216ee98fe7a6df778a0509c68cabc64eee575510ca83bb5338fe236bfdb630
-N, D          : N=37632, D=1000000000000000
+SHA-256       : 6f21ce102bfe1189abba1c2e3323c0684deabbc1940d6c006278256bd46fbee8
+N, D          : N=18816, D=16777216
 Exact mass    : 1 (PASS)
 Box [0, 1]    : PASS
 Conservation  : sum(T) == (N*D/2)^2 (PASS)
-Direct O(N)   : PASS at k=25507, s=-12124/18816
-Exact bound   : 3583089818125511008045351815300523 / 9408000000000000000000000000000000
-Decimal (35d) : 0.38085563543000754762386817764673926
-vs PR #419    : -4.627034e-14 (strictly better: True)
-vs PR #414    : -3.771598e-07 (strictly better: True)
-Elapsed       : 0.57s
+Direct O(N)   : PASS at k=14339, s=-4476/9408
+Exact bound   : 336183371864678965 / 882705526964617216
+Decimal (35d) : 0.38085563259213023776975931895674652
+vs PR #419    : -2.837924e-09 (strictly better: True)
+vs PR #414    : -3.799977e-07 (strictly better: True)
+Elapsed       : 0.07s
 Negative controls: ALL 3 PASSED (rejected mass, box, and wrong-bound tampering).

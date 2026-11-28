@@ -2,13 +2,13 @@
 
 # Erdős’s minimum overlap problem
 
-A 37,632-cell step function gives the upper bound **0.380855635430007548**, rounded up, for the Erdős minimum overlap constant. The problem remains open.
+An 18,816-cell step function gives an upper bound of **0.380855632592130238** (rounded up) for the Erdős minimum overlap constant. It uses half as many cells as [v1.0.0](https://doi.org/10.5281/zenodo.24627129) and lowers the bound by about 2.84 × 10⁻⁹. The constant remains unknown.
 
 ![overlap as the gray steps slide past the black steps](docs/assets/overlapbelowbound.gif)
 
-the dot tracks the overlap as the gray steps slide; it peaks 12,124 cells to the left of alignment.
+the dot tracks the overlap as the gray steps slide; it peaks 4,476 cells to the left of alignment, at shift −373/784.
 
-The [exact bound](lean/Audit.lean) improves on [J. P. Samar’s certificate](https://doi.org/10.5281/zenodo.24597886) by about 1.72 × 10⁻¹⁵.
+Lean proves that the peak is exactly **336183371864678965 / 882705526964617216** and that this fraction bounds the [discrete limsup](lean/Audit.lean).
 
 ```sh
 python3 scripts/verify.py certificates/refined.json --negative-controls
@@ -20,8 +20,10 @@ python3 scripts/verify.py certificates/refined.json --negative-controls
 | [Proof](docs/proof.md) | Follow the signed overlap, interpolation and transfer to the discrete limsup. |
 | [Construction and reproduction](docs/reproduction.md) | Run Samar’s integer scorer and reproduce the witness. |
 | [Exact statements](lean/Audit.lean) | Check the supremum over all real shifts and the discrete limsup bound. |
-| [Certificate](certificates/refined.json) | Inspect all 37,632 rational heights. |
+| [Certificate](certificates/refined.json) | Inspect all 18,816 rational heights. |
 | [Axiom report](docs/verification/axioms.log) | See the principles used by the Lean proofs. |
 | [Licenses](LICENSE) | Don’s code: Apache-2.0; original text and GIF: CC-BY-4.0. The witness derives from [upstream material with separate notices](docs/license-audit.md). |
 
-**Author:** Don. AI tools assisted with the search and preparation of the Lean verification. The input, verifier and analytic reduction have separate upstream authors.
+**Cite v1.1.0:** [10.5281/zenodo.24632552](https://doi.org/10.5281/zenodo.24632552).
+
+**Author:** Don. AI tools assisted with the search and preparation of the Lean verification. [J. P. Samar](https://doi.org/10.5281/zenodo.24597886) supplied the ancestor witness and integer verifier; the analytic reduction adapts [Hallllllll’s Lean proof](https://github.com/Hallllllll/erdos36-minimum-overlap-lean4/tree/06476b584422c4826c092654c80cbdc2c6402eb0).

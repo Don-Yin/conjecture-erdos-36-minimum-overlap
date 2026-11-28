@@ -1,48 +1,70 @@
-# Verify the overlap certificate
+# Reproduce the 18,816-cell witness
 
-The candidate is a function on `[0,2)` with 37,632 equal cells, each of width 1/18,816. If its height on cell `i` is `q[i]/D`, then `D = 10^15`, every numerator lies between zero and `D`, and their sum is `18816 D`. Extend the function and its complement on that interval by zero. Translating the interval or reversing the shift convention does not affect the supremum.
+## Score the published heights
 
-For a signed grid lag `s`, sum `q[i] (D - q[i-s])` only over pairs with both indices in range. The largest of the 75,263 sums is **7166179636251022016090703630601046**, at `s = -12124` in the scorer's convention. Dividing by `18816 D²` gives the reduced fraction in the README. Between consecutive grid shifts the overlap is affine. All other shifts outside the support give zero. This proves an upper bound on the infimum across functions, not a bound on every finite partition. The Lean bridge proves the asymptotic discrete statement in the one-based integer formulation.
-
-## Short independent arithmetic check
-
-From the repository root, with Python 3 (standard library only):
+From the repository root, run [J. P. Samar’s unchanged verifier](../scripts/verify.py) with Python 3 (standard library only):
 
 ```sh
 python3 scripts/verify.py certificates/refined.json --negative-controls
+python3 scripts/verify.py data/v1.0.0.json --negative-controls
 python3 scripts/verify.py data/pr429.json --negative-controls
 ```
 
-The unchanged checker from [J. P. Samar](https://github.com/jsamar/erdos-min-overlap-record/blob/3d74740267b1895147cc0fd054e4654cc54977eb/c1b_37632/verify.py) uses integer multiplication for the correlation, then recomputes the peak by a direct dot product. It rejects altered mass, a height outside the interval and a false expected bound. These are independent computations in the software sense, not a statement that a second person has audited this release. [New witness receipt](verification/witness.log) · [Parent witness receipt](verification/pr429.log).
+| Certificate | Cells | Maximum overlap (approx.) | Exact scorer output |
+| --- | ---: | ---: | --- |
+| This witness | 18,816 | 0.3808556325921302378 | [v1.1.0](verification/witness.log) |
+| Seed: [v1.0.0](https://doi.org/10.5281/zenodo.24627129) | 37,632 | 0.3808556354300075476 | [v1.0.0](verification/seed.log) |
+| Ancestor: [Samar’s #429](https://doi.org/10.5281/zenodo.24597886) | 37,632 | 0.3808556354300092643 | [#429](verification/pr429.log) |
 
-## Lean 4.33.1
+Samar’s program checks mass, height bounds and all signed lags by packed integer multiplication. It sums products directly at the maximizing lag and rejects three corruptions: incorrect mass, an out-of-range height and a false bound. The Rust checker below uses a direct integer sum at **every** lag.
 
-Install `elan` if necessary; start with the `lean/` directory and its included lockfile. From outside the original development environment:
+## Rebuild from v1.0.0
 
-```sh
-cd lean
-lake exe cache get
-LEAN_NUM_THREADS=1 lake build
-lake env lean Audit.lean
-```
+The only seed is [`data/v1.0.0.json`](../data/v1.0.0.json), identical to [`certificates/refined.json` in the frozen tag](https://github.com/Don-Yin/conjecture-erdos-36-minimum-overlap/blob/5b8f97969a5262877b02ae115e35ca9f2774c175/certificates/refined.json). Its SHA-256 is `b1216ee98fe7a6df778a0509c68cabc64eee575510ca83bb5338fe236bfdb630`. The #429 file is for comparison, not another search input.
 
-Alternatively, in a fresh `lean/` directory on macOS with the shared dependency snapshot available, replace `lake exe cache get` with `mkdir -p .lake && cp -cR "$SNAP/packages" .lake/packages`, where `SNAP` is the absolute path to `shared/lean-v4.33.1`. This copies dependency packages only. The release test compiled this package's own targets from source. `lake build` also runs the displayed `#print axioms` commands. [Build receipt](verification/lean-build.log) · [Axiom report](verification/axioms.log).
+1. Average adjacent seed cells. Round **cumulative** heights to the nearest multiple of $1/2^{24}$, then take differences. This keeps the total mass exact.
+2. At stride $j$, each integer transfer `[i, m]` adds $m$ to numerator $i$ and subtracts it from numerator $i+j$. Replay the [ordered lists of transfers](../data/accepted-transfers.json), one list per round. An empty list means no candidate was accepted.
+3. Recompute the maximum over all 37,631 signed lags for each rounded proposal. Accept only strict decreases. The [nine-round audit](../certificates/audit.json) records six decreases; the final maximum is 1008550115594036895 at lag −4476 (one maximizer).
 
-`Overlap.packed_certificate` uses no axioms. The continuous witness theorem, comparison with [#429](https://github.com/teorth/optimizationproblems/pull/429), and `Overlap.erdos36_upper` print only `propext`, `Classical.choice` and `Quot.sound`. These are Lean's propositional extensionality, classical choice and quotient soundness principles. The analytic derivation is adapted from [Hallllllll](https://github.com/Hallllllll/erdos36-minimum-overlap-lean4/tree/06476b584422c4826c092654c80cbdc2c6402eb0).
-
-## Regenerate the certificates
-
-Samar refined [Will Kirschenman's #419](https://github.com/teorth/optimizationproblems/pull/419). This search starts from Samar's data, applies the 54 checked entries in `data/pair-round.json`, and then makes 24 mass-preserving steps involving 96 cells each. Floating point proposes moves; exact integer evaluation across every shift decides whether each one is accepted. The 2,214 net changes are relative to the intermediate pair-transfer result, not to the unmodified Samar data. The new exact bound is smaller than the parent by `32300038755293440219 / (18816 × 10^30)`.
-
-The following commands do not overwrite the distributed certificate. Tested with Rust and Cargo 1.93.1. The lockfile pins the solver and arithmetic dependencies.
+To regenerate the witness, audit and Lean data without optimizing, use Python 3.10+ and Rust (tested with 1.93.1):
 
 ```sh
 out=$(mktemp -d)
-cargo test --locked --release --manifest-path scripts/search/Cargo.toml
-cargo run --locked --release --manifest-path scripts/search/Cargo.toml -- "$out"
+python3 scripts/search/generate.py "$out"
 cmp "$out/refined.json" certificates/refined.json
 cmp "$out/audit.json" certificates/audit.json
+cargo test --locked -j 2 --manifest-path scripts/search/Cargo.toml
+cargo run --locked --release -j 2 --manifest-path scripts/search/Cargo.toml -- "$out/refined.json" "$out/Data.lean"
 cmp "$out/Data.lean" lean/Overlap/Data.lean
 ```
 
-[Byte comparison and digests](verification/regeneration.log). External dependency caches, Cargo `target/` and generated objects are intentionally omitted. This project has no LRAT proof dependency. To check only the theorem, neither the search nor Python is necessary.
+To **run the search itself**, use a fresh directory. This path reads no stored transfers or final heights. The [optimizer](../scripts/search/fit.py) uses Fourier transforms to fit squared excesses over a target at every lag. It rounds edge flows, not heights; each edge may use at most half the capacity of either endpoint. Floating point proposes changes, but integer scores decide which changes to keep.
+
+```sh
+# In a separate Python environment (tested with Python 3.12.16 on arm64 macOS):
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+search=$(mktemp -d)
+python3 scripts/search/generate.py "$search" --search
+cmp "$search/accepted-transfers.json" data/accepted-transfers.json
+cmp "$search/refined.json" certificates/refined.json
+cmp "$search/audit.json" certificates/audit.json
+```
+
+The search sets the numerical libraries to one thread. Different floating-point libraries can choose different moves; the script reports a changed certificate. Integer replay needs neither NumPy nor SciPy. [Regeneration receipt and file digests](verification/regeneration.log).
+
+## Check the proof in Lean 4.33.1
+
+With `elan` installed, use the pinned toolchain and Mathlib dependency in `lean/`. No Python, Rust, optimizer, JSON or precomputed overlap table is needed.
+
+```sh
+cd lean
+export LEAN_NUM_THREADS=1
+lake exe cache get
+lake build
+lake env leanchecker --verbose Overlap Audit
+lake env lean Audit.lean
+```
+
+The [build](verification/lean-build.log) compiles this package; the [kernel replay](verification/kernel.log) rechecks its 20 modules, not all of Mathlib. [`Data.lean`](../lean/Overlap/Data.lean) is 86,725 bytes, compared with 4,645,208 bytes in v1.0.0. That is a factor of 53.56 for this **data file**, not for the entire proof or archive. The new [decoder](../lean/Overlap/Unpack.lean) adds 680 bytes.
+
+The [axiom report](verification/axioms.log) lists no axioms for the packed product or its peak entry. The continuous and discrete endpoint theorems use only `propext`, `Classical.choice` and `Quot.sound` (propositional extensionality, classical choice and quotient soundness). See the [proof](proof.md) for the transfer to the one-based discrete problem and the [license audit](license-audit.md) for the upstream authors.

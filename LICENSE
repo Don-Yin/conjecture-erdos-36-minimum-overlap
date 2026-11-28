@@ -3,14 +3,14 @@ Licenses by material
 Don grants the following licenses only for contributions he has the right to license. The terms apply to different material; they are not a choice between two licenses for the same work.
 
 Software — Apache License, Version 2.0 (Apache-2.0)
-Don's original Rust search under scripts/search/, original Lean proof code and changes to the upstream Lean code are licensed under Apache-2.0. The full text is in LICENSES/Apache-2.0.txt.
+Don's Python search and integer replay, Rust scorer and encoder under scripts/search/, original Lean proof code and changes to the upstream Lean code are licensed under Apache-2.0. The full text is in LICENSES/Apache-2.0.txt.
 
 Documentation, animation and independent data — Creative Commons Attribution 4.0 International (CC-BY-4.0)
-Don's original README and documentation text and the original animation in docs/assets/overlapbelowbound.gif are licensed under CC-BY-4.0. This includes that artwork as reproduced in the PNGs in docs/figures/logo/. The license applies to independently authored data, not to the inherited witness heights. No independent witness dataset is identified in this package. The full text is in LICENSES/CC-BY-4.0.txt. When sharing licensed material, credit Don, retain the source and license information, and indicate changes.
+Don's original README and documentation text and the original animation in docs/assets/overlapbelowbound.gif are licensed under CC-BY-4.0. This also covers Don's original artwork in the v1.0.0 logo PNGs retained in docs/figures/logo/. The license applies to independently authored data, not to the inherited witness heights. No independent witness dataset is identified in this package. The full text is in LICENSES/CC-BY-4.0.txt. When sharing licensed material, credit Don, retain the source and license information, and indicate changes.
 
 Upstream material — retain its own licenses and notices
 - Hallllllll's Lean code and its adaptations retain Apache-2.0 (lean/LICENSE-Hallllllll). Extracted Formal Conjectures definitions retain the Formal Conjectures Authors' copyright and Apache-2.0 (lean/formal-conjectures-apache-2.0.txt). Keep the origin and change notices.
-- J. P. Samar's data/pr429.json and scripts/verify.py retain the MIT License (data/LICENSE-jsamar). The changes, refined witness, audit scores and Lean height encoding in data/pair-round.json, certificates/refined.json, certificates/audit.json and lean/Overlap/Data.lean derive from those heights. Keep Samar's notice with the derived material and retain the earlier notices in data/LICENSE-Kirschenman and data/LICENSE-Atris. CC-BY-4.0 on the presentation does not relicense the plotted data.
+- J. P. Samar's data/pr429.json and scripts/verify.py retain the MIT License (data/LICENSE-jsamar). The v1.0.0 seed in data/v1.0.0.json derives from Samar's heights. The transfers in data/accepted-transfers.json, refined witness in certificates/refined.json, scores in certificates/audit.json and encoding in lean/Overlap/Data.lean derive from that seed. Keep Samar's notice with the derived material and retain the earlier notices in data/LICENSE-Kirschenman and data/LICENSE-Atris. CC-BY-4.0 on the presentation does not relicense the plotted data.
 - Dependencies, fonts, third-party artwork and trademarks are not licensed by Don here. The supplied images are raster files, not font software. These notices do not claim exclusive rights in mathematical facts.
 
 See docs/license-audit.md for file-level credits and source links.

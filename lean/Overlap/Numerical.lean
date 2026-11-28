@@ -1,7 +1,8 @@
 -- Modified here from Hallllllll's numerical verification for the new data.
 import Overlap.Data
 
-/-! The actual filled certificate is in `Data`. The size, mass, bounds, packed product and peak entry are reduced by the kernel. -/
+/-! Only heights are supplied. The kernel recovers the signed-lag coefficients from their
+packed product, checks the repacking identity and verifies the maximum and its index. -/
 namespace Overlap
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
@@ -19,4 +20,5 @@ theorem packed_certificate : heights.pack B * heights.other B D = events.pack B 
 theorem event_peak_entry : (events.items.drop peakIndex).head? = some peak := by decide +kernel
 
 #print axioms packed_certificate
+#print axioms event_peak_entry
 end Overlap

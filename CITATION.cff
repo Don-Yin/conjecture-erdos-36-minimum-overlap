@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 type: software
-version: '1.0.0'
+version: '1.1.0'
+doi: 10.5281/zenodo.24632552
 title: "A rational step function for the Erdős minimum overlap constant"
 license: Apache-2.0
 message: >-
@@ -9,7 +10,7 @@ message: >-
   The verifier and inherited witness data retain their MIT notices. See LICENSE.
 authors:
   - family-names: Don
-abstract: "A refinement of J. P. Samar’s 37,632-cell witness for Erdős problem 36. Lean verifies the continuous supremum of the witness and an upper bound of 3583089818125511008045351815300523/9408000000000000000000000000000000 for the discrete limsup. The constant itself is not determined."
+abstract: "An 18,816-cell step function for Erdős problem 36, obtained by merging adjacent cells of the v1.0.0 witness and refining their heights. Lean reconstructs the signed overlaps from the heights and proves that the witness supremum is 336183371864678965/882705526964617216. The same fraction bounds the discrete limsup; the optimum is not determined."
 keywords:
   - "Lean 4"
   - "formal verification"

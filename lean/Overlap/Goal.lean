@@ -4,7 +4,7 @@ namespace Overlap
 open Filter
 noncomputable section
 
-/-- The previous record, as a rational number, not a rounded-up decimal. -/
+/-- The rational bound in J. P. Samar's PR #429 certificate. -/
 def previous : ℚ := 477745309083403621075297261602751 / 1254400000000000000000000000000000
 
 /-- Target: a strictly improved rational witness for both standard formulations. -/

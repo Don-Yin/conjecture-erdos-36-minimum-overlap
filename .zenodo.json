@@ -1,6 +1,6 @@
 {
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "apache-2.0",
   "title": "A rational step function for the Erdős minimum overlap constant",
   "creators": [
@@ -8,7 +8,7 @@
       "name": "Don"
     }
   ],
-  "description": "A refinement of J. P. Samar’s 37,632-cell witness for Erdős problem 36. Lean verifies the continuous supremum of the witness and an upper bound of 3583089818125511008045351815300523/9408000000000000000000000000000000 for the discrete limsup. The constant itself is not determined.",
+  "description": "An 18,816-cell step function for Erdős problem 36, obtained by merging adjacent cells of the v1.0.0 witness and refining their heights. Lean reconstructs the signed overlaps from the heights and proves that the witness supremum is 336183371864678965/882705526964617216. The same fraction bounds the discrete limsup; the optimum is not determined.",
   "keywords": [
     "Lean 4",
     "formal verification",
@@ -17,6 +17,16 @@
     "Erdős problem 36"
   ],
   "related_identifiers": [
+    {
+      "relation": "isIdenticalTo",
+      "identifier": "https://github.com/Don-Yin/conjecture-erdos-36-minimum-overlap/releases/tag/v1.1.0",
+      "scheme": "url"
+    },
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "10.5281/zenodo.24627129",
+      "scheme": "doi"
+    },
     {
       "relation": "isDerivedFrom",
       "identifier": "10.5281/zenodo.24597886",

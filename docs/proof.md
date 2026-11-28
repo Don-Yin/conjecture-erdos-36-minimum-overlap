@@ -4,14 +4,14 @@ For a balanced partition $A\sqcup B=\{1,\ldots,2n\}$, count ordered pairs $(a,b)
 
 $$
 \limsup_{n\to\infty}\frac{M(n)}{n}\ \le\ U,
-\qquad U=\frac{3583089818125511008045351815300523}{9408000000000000000000000000000000}.
+\qquad U=\frac{336183371864678965}{882705526964617216}.
 $$
 
 The particular fractional witness has worst overlap exactly $U$. The unknown optimum is at most $U$. The argument does not find an optimal partition or assert $M(n)/n\le U$ for every finite $n$.
 
 ## Which shift and which normalization?
 
-Write $N=37632$, $w=2/N=1/18816$ and $D=10^{15}$. On the half-open cell $[iw,(i+1)w)$ use $h=q_i/D$ and $g=1-h$; set both functions to zero outside $[0,2)$. The checked integers satisfy $0\le q_i\le D$ and $2\sum_i q_i=ND$. Thus $\int h=w\sum_i q_i/D=1$. The overlap is $C(s)=\int h(x)g(x-s)\,dx$: positive $s$ translates the graph of $g$ to the right.
+Write $N=18816$, $w=2/N=1/9408$ and $D=2^{24}$. On the half-open cell $[iw,(i+1)w)$ use $h=q_i/D$ and $g=1-h$; set both functions to zero outside $[0,2)$. The checked integers satisfy $0\le q_i\le D$ and $2\sum_i q_i=ND$. Thus $\int h=w\sum_i q_i/D=1$. The overlap is $C(s)=\int h(x)g(x-s)\,dx$: positive $s$ translates the graph of $g$ to the right.
 
 At $s=kw$ cells $i$ and $j$ coincide exactly when $i-j=k$. In the ordinary convolution of the heights with the reversed complements, degree $m=i+(N-1-j)$ therefore means signed lag $k=m-(N-1)$. Put
 
@@ -19,9 +19,9 @@ $$
 T_m=\sum_{i-j=m-(N-1)} q_i(D-q_j),\qquad C(kw)=\frac{w}{D^2}\,T_{k+N-1}\quad (|k|<N).
 $$
 
-Both indices in the sum must belong to $0,\ldots,N-1$; there is no cyclic wraparound. The [packed product check](../lean/Overlap/Numerical.lean) equates two natural numbers in base $2^{144}$. The [coefficient proof](../lean/Overlap/Algebra.lean) checks the length $2N-1$, bounds every true coefficient by $N^2D^2<2^{144}$, and checks that all proposed digits are smaller than the base. Uniqueness of fixed-length base digits then proves equality at every degree, including leading zeros. No rounding or floating-point comparison decides the bound.
+Both indices in the sum must belong to $0,\ldots,N-1$; there is no cyclic wraparound. [`Data.lean`](../lean/Overlap/Data.lean) supplies the heights in 147 blocks of 128, not a table of overlap scores. [`unpack`](../lean/Overlap/Unpack.lean) recovers the heights, then splits the product of the packed heights and reversed complements into $2N-1$ base-$2^{77}$ digits. The [kernel checks](../lean/Overlap/Numerical.lean) their count, maximum and repacking identity. The [coefficient proof](../lean/Overlap/Algebra.lean) bounds every true coefficient by $N^2D^2<2^{77}$; the decoded digits are smaller than the base as well. Uniqueness of fixed-length digits identifies them at every degree, including leading zeros.
 
-The largest digit is $7166179636251022016090703630601046$. `event_peak_entry` checks that zero-based index $25507$ contains this digit. Since $25507-37631=-12124$, [`witness_peak_shift`](../lean/Overlap/Main.lean) gives $C(-12124/18816)=U$. The conversion is division by $18816D^2$; reducing numerator and denominator by two gives the fraction above. On the same denominator $18816D^2$, the peaks of the earlier two-cell transfers and the [parent certificate](../data/pr429.json) exceed this one by $20902475411211650886$ and $32300038755293440219$, respectively. `Audit.lean` checks both strict rational comparisons.
+The largest digit is $1008550115594036895$. `event_peak_entry` checks it at zero-based index $14339$, corresponding to lag $14339-18815=-4476$. Dividing by $9408D^2$ gives $U$; [`witness_peak_shift`](../lean/Overlap/Main.lean) proves $C(-373/784)=U$. The [direct integer check](verification/regeneration.log) finds that no other grid lag ties; uniqueness is not needed for the theorem. [`Audit.lean`](../lean/Audit.lean) also checks $U$ is strictly below the bounds of [v1.0.0](https://doi.org/10.5281/zenodo.24627129) and [Samar’s #429](https://doi.org/10.5281/zenodo.24597886).
 
 ## Why checking the vertices is enough
 
@@ -45,12 +45,4 @@ The proof internally labels the sites $0,\ldots,2n-1$. A balanced split exists f
 
 ## What the kernel checks
 
-The final statement has no hypotheses. Before and after isolating the general transfer and checking the signed peak, `#check` and `#print axioms` gave the same result:
-
-```text
-Overlap.erdos36_upper : Filter.limsup Erdos36.MinOverlapQuotient Filter.atTop ≤
-  3583089818125511008045351815300523 / 9408000000000000000000000000000000
-'Overlap.erdos36_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-The exact supremum, the continuous upper bound and the convergence theorem `whiteBridge` also use only these three standard Lean principles. The packed product and the check of the digit at the peak index use no axioms. The searches that produced the numerators are not part of any of these proofs. For the build and independent integer check, see [reproduction](reproduction.md).
+The [public statement and axiom report](verification/axioms.log) give the discrete bound with no hypotheses. It uses only `propext`, `Classical.choice` and `Quot.sound`, as do the exact supremum, the continuous upper bound and the convergence theorem `whiteBridge`. The packed product and the check of the digit at the peak index use no axioms. The searches that produced the numerators are not part of any of these proofs. For the build and independent integer check, see [reproduction](reproduction.md).

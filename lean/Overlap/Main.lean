@@ -4,7 +4,7 @@ import Overlap.Profile
 import Overlap.CellApprox
 
 /-! Adaptation of Hallllllll's certificate-to-bound proof for the generated witness.
-The maximum bounds every grid vertex; a separately checked entry gives the attaining signed shift. -/
+The maximum of the reconstructed digits bounds every grid vertex; one entry gives the attaining shift. -/
 namespace Overlap
 open MeasureTheory Set Filter
 open scoped BigOperators Topology
@@ -69,7 +69,7 @@ theorem witness_all_shifts (s : ℝ) : overlap h (complement h) s ≤ U := by
   exact continuous_le width width_pos _ _ _ witness_vertex_bound s
 
 /-- With `g (x - s)`, the certified peak is reached by translating the complement
-12,124 cells to the left: coefficient index `25507` is lag `25507 - (37632 - 1)`. -/
+4,476 cells to the left: coefficient index `14339` is lag `14339 - (18816 - 1)`. -/
 theorem witness_peak_shift : overlap h (complement h) ((peakLag : ℝ) * width) = U := by
   have hlo : -(nums.length : ℤ) < peakLag := by rw [num_count]; decide
   have hhi : peakLag < (nums.length : ℤ) := by rw [num_count]; decide

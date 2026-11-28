@@ -1,4 +1,32 @@
-b1216ee98fe7a6df778a0509c68cabc64eee575510ca83bb5338fe236bfdb630  certificates/refined.json
-c7ec26a4e5b64de0e0a1b41051de557771fa819f9ef3ee5ba794adafce7604b4  certificates/audit.json
-f1489b123f28ec57f915f0aad09e3bd749a5286e2aaa51a492032c801c1b7f2a  lean/Overlap/Data.lean
-All three regenerated files match byte for byte.
+Generator: scripts/search/generate.py from the frozen v1.0.0 seed.
+Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1; Darwin arm64
+rustc 1.93.1 (01f6ddf75 2026-02-11)
+
+Fresh search (--search) and integer replay (no optimizer) returned the same round scores:
+[1/9] 10875 transfers; peak 1008550119495721099 at lag 4216
+[2/9] 10369 transfers; peak 1008550119482975749 at lag 4212
+[3/9] 0 transfers; peak 1008550119482975749 at lag 4212
+[4/9] 0 transfers; peak 1008550119482975749 at lag 4212
+[5/9] 0 transfers; peak 1008550119482975749 at lag 4212
+[6/9] 10885 transfers; peak 1008550116870479445 at lag -2735
+[7/9] 10957 transfers; peak 1008550116302556134 at lag 4212
+[8/9] 10904 transfers; peak 1008550116119425917 at lag 4212
+[9/9] 10932 transfers; peak 1008550115594036895 at lag -4476
+reproduced 336183371864678965/882705526964617216; SHA-256 6f21ce102bfe1189abba1c2e3323c0684deabbc1940d6c006278256bd46fbee8
+
+Direct integer dot products and Lean encoding (scripts/search/src/main.rs):
+37631 signed lags checked directly; maximum 1008550115594036895, index 14339, lag -4476, ties 1
+U = 336183371864678965/882705526964617216; Lean data 86725 bytes
+
+Byte comparisons passed:
+  v1.0.0:certificates/refined.json = data/v1.0.0.json
+  search transfers = data/accepted-transfers.json
+  search = integer replay = certificates/{refined,audit}.json
+  replayed heights encoded by Rust = lean/Overlap/Data.lean
+
+SHA-256:
+b1216ee98fe7a6df778a0509c68cabc64eee575510ca83bb5338fe236bfdb630  data/v1.0.0.json
+9ef33cf2cad2559a4809930b2f548d5572a961c6a2ffc6988d506833d188bbcd  data/accepted-transfers.json
+6f21ce102bfe1189abba1c2e3323c0684deabbc1940d6c006278256bd46fbee8  certificates/refined.json
+431a521560c5ecf447318061665a76d6b60d9c3d0350420204823fe7cf0daf79  certificates/audit.json
+6dd9474dcd5ad44ebfe84502afc3e4c4704f379a92d00d95d6ca40820f4939ff  lean/Overlap/Data.lean
