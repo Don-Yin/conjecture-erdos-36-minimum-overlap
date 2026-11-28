@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/figures/logo/banner.png" alt="" width="100%"></p>
 
-# A rational step function for the Erdős minimum overlap constant
+# Erdős’s minimum overlap problem
 
 A 37,632-cell step function gives the upper bound **0.380855635430007548**, rounded up, for the Erdős minimum overlap constant. The problem remains open.
 
