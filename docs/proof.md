@@ -13,10 +13,10 @@ The particular fractional witness has worst overlap exactly $U$. The unknown opt
 
 Write $N=18816$, $w=2/N=1/9408$ and $D=2^{24}$. On the half-open cell $[iw,(i+1)w)$ use $h=q_i/D$ and $g=1-h$; set both functions to zero outside $[0,2)$. The checked integers satisfy $0\le q_i\le D$ and $2\sum_i q_i=ND$. Thus $\int h=w\sum_i q_i/D=1$. The overlap is $C(s)=\int h(x)g(x-s)\mathrm{d}x$: positive $s$ translates the graph of $g$ to the right.
 
-At $s=kw$ cells $i$ and $j$ coincide exactly when $i-j=k$. In the ordinary convolution of the heights with the reversed complements, degree $m=i+(N-1-j)$ therefore means signed lag $k=m-(N-1)$. Put
+At $s=kw$ cells $i$ and $j$ coincide exactly when $i-j=k$. In the ordinary convolution of the heights with the reversed complements, degree $m=i+(N-1-j)$ therefore means signed lag $k=m-(N-1)$. For $|k|\le N-1$ the coefficient and the overlap are
 
 $$
-T_m=\sum_{i-j=m-(N-1)} q_i(D-q_j),\qquad C(kw)=\frac{wT_{k+N-1}}{D^2}\quad (|k|<N).
+T_m=\sum_{i-j=m-(N-1)} q_i(D-q_j),\qquad C(kw)=\frac{wT_{k+N-1}}{D^2}.
 $$
 
 Both indices in the sum must belong to $0,\ldots,N-1$; there is no cyclic wraparound. [`Data.lean`](../lean/Overlap/Data.lean) supplies the heights in 147 blocks of 128, not a table of overlap scores. [`unpack`](../lean/Overlap/Unpack.lean) recovers the heights, then splits the product of the packed heights and reversed complements into $2N-1$ digits in base $2^{77}$. The [kernel checks](../lean/Overlap/Numerical.lean) their count, maximum and repacking identity. The [coefficient proof](../lean/Overlap/Algebra.lean) bounds every true coefficient by $N^2D^2<2^{77}$; the decoded digits are smaller than the base as well. Uniqueness of fixed-length digits identifies them at every degree, including leading zeros.
