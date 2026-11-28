@@ -1,0 +1,13 @@
+File          : data/pr429.json
+SHA-256       : 6774603bb6bfad95afab6b4b35c26acafa6fbccdfc0bd5c58513ca686eea2bb3
+N, D          : N=37632, D=1000000000000000
+Exact mass    : 1 (PASS)
+Box [0, 1]    : PASS
+Conservation  : sum(T) == (N*D/2)^2 (PASS)
+Direct O(N)   : PASS at k=33061, s=-4570/18816
+Exact bound   : 477745309083403621075297261602751 / 1254400000000000000000000000000000
+Decimal (35d) : 0.38085563543000926425007753635423389
+vs PR #419    : -4.455371e-14 (strictly better: True)
+vs PR #414    : -3.771598e-07 (strictly better: True)
+Elapsed       : 0.56s
+Negative controls: ALL 3 PASSED (rejected mass, box, and wrong-bound tampering).

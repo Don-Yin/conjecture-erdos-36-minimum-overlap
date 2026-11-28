@@ -1,0 +1,37 @@
+{
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "apache-2.0",
+  "title": "A rational step function for the Erdős minimum overlap constant",
+  "creators": [
+    {
+      "name": "Don"
+    }
+  ],
+  "description": "A refinement of J. P. Samar’s 37,632-cell witness for Erdős problem 36. Lean verifies the continuous supremum of the witness and an upper bound of 3583089818125511008045351815300523/9408000000000000000000000000000000 for the discrete limsup. The constant itself is not determined.",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "minimum overlap",
+    "exact rational arithmetic",
+    "Erdős problem 36"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "10.5281/zenodo.24597886",
+      "scheme": "doi"
+    },
+    {
+      "relation": "isDerivedFrom",
+      "identifier": "https://github.com/Hallllllll/erdos36-minimum-overlap-lean4/tree/06476b584422c4826c092654c80cbdc2c6402eb0",
+      "scheme": "url"
+    },
+    {
+      "relation": "references",
+      "identifier": "https://github.com/google-deepmind/formal-conjectures/tree/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+      "scheme": "url"
+    }
+  ],
+  "notes": "AI assisted with the search and with preparing and checking the Lean proofs. Apache-2.0 is the license for Don's code. CC-BY-4.0 covers his original text and animation, not the underlying witness data. Hallllllll's Lean code and the Formal Conjectures definitions retain Apache-2.0; Samar's verifier and input retain MIT, with MIT notices kept for the derived witness. See LICENSE and docs/license-audit.md."
+}

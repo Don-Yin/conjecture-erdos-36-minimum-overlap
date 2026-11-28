@@ -1,0 +1,30 @@
+ℹ [3239/3254] Replayed Overlap.CellApprox
+info: Overlap/CellApprox.lean:376:0: 'Overlap.exists_cellApprox_all_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap/CellApprox.lean:377:0: 'Overlap.exists_cellApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3240/3254] Replayed Overlap.GridLower
+info: Overlap/GridLower.lean:84:0: 'Overlap.vertex_gridIndicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap/GridLower.lean:85:0: 'Overlap.continuousConstant_le_minimumOverlap_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3241/3254] Replayed Overlap.QuarticRounding
+info: Overlap/QuarticRounding.lean:117:0: 'Overlap.round_cube_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3245/3254] Built Overlap.DiscreteLimit (13s)
+info: Overlap/DiscreteLimit.lean:100:0: 'Overlap.discrete_limsup_le_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap/DiscreteLimit.lean:101:0: 'Overlap.whiteBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3249/3254] Built Overlap.Numerical (33s)
+info: Overlap/Numerical.lean:21:0: 'Overlap.packed_certificate' does not depend on any axioms
+ℹ [3250/3254] Built Overlap.Main (2.3s)
+info: Overlap/Main.lean:99:0: 'Overlap.witness_supremum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Overlap/Main.lean:100:0: 'Overlap.continuous_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3251/3254] Built Overlap.DiscreteUpper (2.0s)
+info: Overlap/DiscreteUpper.lean:13:0: 'Overlap.discrete_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3252/3254] Built Overlap.FormalConjecturesBridge (2.1s)
+ℹ [3253/3254] Built Audit (2.1s)
+info: Audit.lean:28:0: 'Overlap.packed_certificate' does not depend on any axioms
+info: Audit.lean:29:0: 'Overlap.event_peak_entry' does not depend on any axioms
+info: Audit.lean:30:0: 'Overlap.witness_peak_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:31:0: 'Overlap.witness_supremum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:32:0: 'Overlap.continuous_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:33:0: 'Overlap.improved_pair_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:34:0: 'Overlap.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:35:0: 'Overlap.beats_pr429' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:36:0: 'Overlap.erdos36_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3254 jobs).
