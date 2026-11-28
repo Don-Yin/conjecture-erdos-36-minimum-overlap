@@ -16,7 +16,7 @@ python3 scripts/verify.py data/pr429.json --negative-controls
 | Seed: [v1.0.0](https://doi.org/10.5281/zenodo.24627129) | 37,632 | 0.3808556354300075476 | [v1.0.0](verification/seed.log) |
 | Ancestor: [Samar’s #429](https://doi.org/10.5281/zenodo.24597886) | 37,632 | 0.3808556354300092643 | [#429](verification/pr429.log) |
 
-Samar’s program checks mass, height bounds and all signed lags by packed integer multiplication. It sums products directly at the maximizing lag and rejects three corruptions: incorrect mass, an out-of-range height and a false bound. The Rust checker below uses a direct integer sum at **every** lag.
+Samar’s program checks mass, height bounds and all signed lags by packed integer multiplication. Its output `k=14339` is a zero-based convolution index, not a positive shift: the signed lag is `14339 − (18816 − 1) = −4476` cells. It sums products directly at that lag and rejects three corruptions: incorrect mass, an out-of-range height and a false bound. The Rust checker below uses a direct integer sum at **every** lag.
 
 ## Rebuild from v1.0.0
 
@@ -29,25 +29,31 @@ The only seed is [`data/v1.0.0.json`](../data/v1.0.0.json), identical to [`certi
 To regenerate the witness, audit and Lean data without optimizing, use Python 3.10+ and Rust (tested with 1.93.1):
 
 ```sh
-out=$(mktemp -d)
-python3 scripts/search/generate.py "$out"
-cmp "$out/refined.json" certificates/refined.json
-cmp "$out/audit.json" certificates/audit.json
-cargo test --locked -j 2 --manifest-path scripts/search/Cargo.toml
-cargo run --locked --release -j 2 --manifest-path scripts/search/Cargo.toml -- "$out/refined.json" "$out/Data.lean"
-cmp "$out/Data.lean" lean/Overlap/Data.lean
+(
+  set -e
+  out=$(mktemp -d)
+  python3 scripts/search/generate.py "$out"
+  cmp "$out/refined.json" certificates/refined.json
+  cmp "$out/audit.json" certificates/audit.json
+  cargo test --locked -j 2 --manifest-path scripts/search/Cargo.toml
+  cargo run --locked --release -j 2 --manifest-path scripts/search/Cargo.toml -- "$out/refined.json" "$out/Data.lean"
+  cmp "$out/Data.lean" lean/Overlap/Data.lean
+)
 ```
 
 To **run the search itself**, use a fresh directory. This path reads no stored transfers or final heights. The [optimizer](../scripts/search/fit.py) uses Fourier transforms to fit squared excesses over a target at every lag. It rounds edge flows, not heights; each edge may use at most half the capacity of either endpoint. Floating point proposes changes, but integer scores decide which changes to keep.
 
 ```sh
 # In a separate Python environment (tested with Python 3.12.16 on arm64 macOS):
-python3 -m pip install numpy==2.5.5 scipy==1.18.1
-search=$(mktemp -d)
-python3 scripts/search/generate.py "$search" --search
-cmp "$search/accepted-transfers.json" data/accepted-transfers.json
-cmp "$search/refined.json" certificates/refined.json
-cmp "$search/audit.json" certificates/audit.json
+(
+  set -e
+  python3 -m pip install numpy==2.5.5 scipy==1.18.1
+  search=$(mktemp -d)
+  python3 scripts/search/generate.py "$search" --search
+  cmp "$search/accepted-transfers.json" data/accepted-transfers.json
+  cmp "$search/refined.json" certificates/refined.json
+  cmp "$search/audit.json" certificates/audit.json
+)
 ```
 
 The search sets the numerical libraries to one thread. Different floating-point libraries can choose different moves; the script reports a changed certificate. Integer replay needs neither NumPy nor SciPy. [Regeneration receipt and file digests](verification/regeneration.log).
