@@ -20,6 +20,7 @@ python3 scripts/verify.py certificates/refined.json --negative-controls
 | [Proof](docs/proof.md) | Follow the signed overlap, interpolation and transfer to the discrete limsup. |
 | [Construction and reproduction](docs/reproduction.md) | Run Samar’s integer scorer and reproduce the witness. |
 | [Exact statements](lean/Audit.lean) | Check the supremum over all real shifts and the discrete limsup bound. |
+| [Upstream statement](upstream-statement/README.md) | Compile the same proof against the unmodified Formal Conjectures file for problem 36. It gives the upper bound only. |
 | [Certificate](certificates/refined.json) | Inspect all 18,816 rational heights. |
 | [Axiom report](docs/verification/axioms.log) | See the principles used by the Lean proofs. |
 | [Licenses](LICENSE) | Don’s code: Apache-2.0; original text and GIF: CC-BY-4.0. The witness derives from [upstream material with separate notices](docs/license-audit.md). |

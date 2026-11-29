@@ -1,8 +1,11 @@
-# Rebuilds and rechecks the proof on a fresh Ubuntu machine, from public sources only.
-# Two trees are checked, each in its own clean checkout (subject/): the release tag at
-# its pinned commit, and the commit that triggered the run. The script always comes
-# from this commit (harness/), so a release is judged as published and never supplies
-# its own judge. No cache, artifact or secret is used; the token can only read.
+# Rebuilds and rechecks the proof on a fresh Ubuntu machine, from public sources
+# only. Two trees are checked, each in its own clean checkout (subject/): the
+# release tag at its pinned commit, and the commit that triggered the run. The
+# script always comes from this commit (harness/), so a release is judged as
+# published and never supplies its own judge. A tree that holds
+# upstream-statement/, added after v1.1.0, is also compiled against the upstream
+# statement of the problem at its pinned commit. No cache, artifact or secret is
+# used; the token can only read.
 name: verify
 
 on:
@@ -22,7 +25,7 @@ jobs:
   verify:
     name: verify ${{ matrix.subject }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -35,12 +38,14 @@ jobs:
             sha: ${{ github.sha }}
     steps:
       - name: Check out the script
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: harness
           persist-credentials: false
       - name: Check out the ${{ matrix.subject }} tree
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ matrix.ref }}
           path: subject

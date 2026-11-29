@@ -1,0 +1,25 @@
+# Workspace assembled by replay.sh in a new directory; it does not build in place.
+# Overlap/ and Audit.lean are copies of ../lean/Overlap and ../lean/Audit.lean from this checkout.
+# formal_conjectures is the unmodified upstream checkout at ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8.
+name = "overlapConsumer"
+version = "0.0.0"
+defaultTargets = ["Consumer"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[require]]
+name = "formal_conjectures"
+path = "../upstream/fc"
+
+[[lean_lib]]
+name = "Overlap"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Consumer"
+globs = ["Consumer.+"]

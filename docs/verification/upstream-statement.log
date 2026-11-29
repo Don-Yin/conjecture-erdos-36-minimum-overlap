@@ -1,0 +1,20 @@
+checks/Accepted.lean:5:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Overlap.erdos36_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos36Consumer.optimal_constant_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos36Consumer.upper_elementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+four actual upstream providers; checked axioms of 118 supplement theorems
+Overlap.erdos36_upper: actual upstream proof dependencies [Erdos36.M,
+ Erdos36.MaxOverlap,
+ Erdos36.MinOverlapQuotient,
+ Erdos36.Overlap,
+ Erdos36.Overlap.eq_1,
+ Erdos36.Overlap.match_1]
+Erdos36Consumer.optimal_constant_original: actual upstream proof dependencies [Erdos36.M,
+ Erdos36.MaxOverlap,
+ Erdos36.MinOverlapQuotient,
+ Erdos36.Overlap,
+ Erdos36.Overlap.eq_1,
+ Erdos36.Overlap.match_1]
+negative control: upstream placeholder detected

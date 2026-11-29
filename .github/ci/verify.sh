@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Rebuild one checkout of this repository on a fresh Linux machine and recheck it:
 # pinned Lean and Mathlib, every module compiled here, the committed axiom report
-# reproduced, every module replayed through the kernel, then the checks without Lean.
+# reproduced, every module replayed through the kernel, then the checks without Lean,
+# and last the same proof against the upstream statement of the problem.
 #   EXPECT_SHA=<commit> bash verify.sh <checkout>
 set -euo pipefail
 die() { echo "::error::$*" >&2; exit 1; }
@@ -11,9 +12,9 @@ work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/verify.XXXXXX")
 [ "$(git -C "$subject" rev-parse HEAD)" = "${EXPECT_SHA:?}" ] || die "the checkout is not at $EXPECT_SHA"
 [ -z "$(git -C "$subject" status --porcelain --ignored)" ] || die "the checkout is not pristine"
 
-# The run writes about 12 GiB. Only GitHub's own disposable Ubuntu image may make room,
-# by deleting two preinstalled SDKs it never uses; any other machine stops here.
-need=13000
+# The run holds about 12 GiB at its peak. Only GitHub's own disposable Ubuntu image may make
+# room, by deleting two preinstalled SDKs it never uses; any other machine stops here.
+need=13500
 free() { df -Pm "$work" | awk 'NR == 2 { print $4 }'; }
 if [ "$(free)" -lt "$need" ]; then
   if [ "${GITHUB_ACTIONS:-}" = true ] && [ "${RUNNER_OS:-}" = Linux ] \
@@ -91,6 +92,53 @@ grep -E '^[0-9a-f]{64}  ' docs/verification/regeneration.log | sha256sum -c -
 # Added after v1.1.0: direct sums over all ordered pairs of cells.
 if [ -f scripts/recheck-signed-lags.mjs ]; then
   node scripts/recheck-signed-lags.mjs certificates/refined.json | cmp - docs/verification/signed-lags.json
+fi
+# Added after v1.1.0: the same proof compiled against the unmodified upstream statement of
+# the problem, as a new project outside the checkout. That project compiles every source
+# again. Nothing built from the checkout goes there: that build is deleted first. Only the
+# Mathlib packages fetched above are handed over, so this machine stores them once.
+if [ -f upstream-statement/replay.sh ]; then
+  s=$work/statement e=$work/expected
+  rm -rf lean/.lake/build
+  LEAN_NUM_THREADS=$(nproc) bash upstream-statement/replay.sh "$s" lean/.lake/packages move
+
+  # That script belongs to the tree it checks, so its results are read again here, from
+  # the files of this run. Upstream is at its pinned commit and unchanged.
+  [ "$(git -C "$s/upstream/fc" rev-parse HEAD)" = ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8 ] \
+    || die "the upstream statement was not read at its pinned commit"
+  [ -z "$(git -C "$s/upstream/fc" status --porcelain)" ] || die "the upstream sources were changed"
+  # The sources compiled there are the tracked ones. Three are derived from them by two
+  # redirected imports and one renamed namespace; sed repeats that here.
+  mkdir "$e"
+  cp upstream-statement/Consumer/*.lean "$e"
+  sed 's/^import Overlap\.FormalConjecturesDefs$/import FormalConjectures.ErdosProblems.«36»/' \
+    lean/Overlap/FormalConjecturesBridge.lean > "$e/BridgeUpstream.lean"
+  sed 's/^import Overlap\.FormalConjecturesBridge$/import Consumer.BridgeUpstream/' \
+    lean/Audit.lean > "$e/AuditUpstream.lean"
+  sed 's/^namespace Erdos36$/namespace ShimErdos36/; s/^end Erdos36$/end ShimErdos36/' \
+    lean/Overlap/FormalConjecturesDefs.lean > "$e/ShimRenamed.lean"
+  diff -r "$e" "$s/lean/Consumer" && diff -r lean/Overlap "$s/lean/Overlap" \
+    && cmp lean/Audit.lean "$s/lean/Audit.lean" \
+    && cmp upstream-statement/checks/Accepted.lean "$s/lean/checks/Accepted.lean" \
+    || die "the sources compiled against upstream are not the tracked ones"
+  # The kernel replayed exactly those sources and the upstream problem module.
+  { cat "$work/modules"; for f in "$e"/*.lean; do f=${f##*/}; echo "Consumer.${f%.lean}"; done
+    echo FormalConjectures.ErdosProblems.36; } | LC_ALL=C sort > "$work/statement-modules"
+  sed -n 's/^replaying //p' "$s/replay.log" | LC_ALL=C tr -cd 'A-Za-z0-9_.\n' | LC_ALL=C sort \
+    | diff "$work/statement-modules" - || die "the kernel replay did not cover exactly those sources"
+  # What Lean printed in this run: the bound uses the three standard axioms and so no open
+  # entry, the four definitions are provided by the upstream module, the bound reaches only
+  # them and two auxiliaries generated from them there, and an open upstream entry is
+  # recognised as open.
+  defs='Erdos36.M, Erdos36.MaxOverlap, Erdos36.MinOverlapQuotient, Erdos36.Overlap'
+  printed=$(tr -s '\n ' ' ' < "$s/accepted.log")
+  for line in \
+    "'Overlap.erdos36_upper' depends on axioms: [propext, Classical.choice, Quot.sound]" \
+    'four actual upstream providers; checked axioms of ' \
+    "Overlap.erdos36_upper: actual upstream proof dependencies [$defs, Erdos36.Overlap.eq_1, Erdos36.Overlap.match_1]" \
+    'negative control: upstream placeholder detected'; do
+    case $printed in *"$line"*) ;; *) die "the statement check did not print: $line" ;; esac
+  done
 fi
 
 [ -z "$(git -C "$subject" status --porcelain)" ] || die "the run changed tracked files"

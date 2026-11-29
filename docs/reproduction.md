@@ -1,6 +1,6 @@
 # Reproduce the 18,816-cell witness
 
-The [Linux verification workflow](../.github/workflows/verify.yml) checks the v1.1.0 tag and the main-branch commit in separate fresh jobs. [Run history](https://github.com/Don-Yin/conjecture-erdos-36-minimum-overlap/actions/workflows/verify.yml).
+The [Linux verification workflow](../.github/workflows/verify.yml) checks the v1.1.0 tag and the main-branch commit in separate fresh jobs. On main it also compiles the proof against the [upstream problem file](#check-the-bound-against-the-upstream-problem-file). [Run history](https://github.com/Don-Yin/conjecture-erdos-36-minimum-overlap/actions/workflows/verify.yml).
 
 ## Score the published heights
 
@@ -88,3 +88,13 @@ lake env lean Audit.lean
 The [build](verification/lean-build.log) compiles this package; the [kernel replay](verification/kernel.log) rechecks its 20 modules, not all of Mathlib. [`Data.lean`](../lean/Overlap/Data.lean) is 86,725 bytes, compared with 4,645,208 bytes in v1.0.0. That is a factor of 53.56 for this **data file**, not for the entire proof or archive. The new [decoder](../lean/Overlap/Unpack.lean) adds 680 bytes.
 
 The [axiom report](verification/axioms.log) lists no axioms for the packed product or its peak entry. The continuous and discrete endpoint theorems use only `propext`, `Classical.choice` and `Quot.sound` (propositional extensionality, classical choice and quotient soundness). See the [proof](proof.md) for the transfer to the one-based discrete problem and the [license audit](license-audit.md) for the upstream authors.
+
+## Check the bound against the upstream problem file
+
+The package states its bound with [four definitions copied](../lean/Overlap/FormalConjecturesDefs.lean) from the [Formal Conjectures file for problem 36](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/ErdosProblems/36.lean). The [upstream-statement supplement](../upstream-statement/README.md) compiles the same proof against that unmodified file, fetched at its pinned commit. From the repository root, with Git, Elan and Node 20 or newer:
+
+```sh
+bash upstream-statement/replay.sh /path/to/new-output
+```
+
+Choose a new directory outside the checkout. The script copies `lean/Overlap/` and `lean/Audit.lean` from this checkout, redirects two imports and builds there. It reads no earlier build and writes nothing into the checkout. The [receipt](verification/upstream-statement.log) lists the axioms and the upstream definitions that the bound reaches; a fresh run must print the same lines. The conclusion is still **only the upper bound**: the optimal constant is not determined.
