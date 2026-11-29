@@ -1,0 +1,52 @@
+# Rebuilds and rechecks the proof on a fresh Ubuntu machine, from public sources only.
+# Two trees are checked, each in its own clean checkout (subject/): the release tag at
+# its pinned commit, and the commit that triggered the run. The script always comes
+# from this commit (harness/), so a release is judged as published and never supplies
+# its own judge. No cache, artifact or secret is used; the token can only read.
+name: verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer run for the same ref replaces an older one that is still in progress.
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify ${{ matrix.subject }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - subject: release
+            ref: refs/tags/v1.1.0
+            sha: a320fea91f492dfd405690e837de4c825ddfd307
+          - subject: main
+            ref: ${{ github.sha }}
+            sha: ${{ github.sha }}
+    steps:
+      - name: Check out the script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          path: harness
+          persist-credentials: false
+      - name: Check out the ${{ matrix.subject }} tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ matrix.ref }}
+          path: subject
+          persist-credentials: false
+      - name: Rebuild and recheck
+        env:
+          EXPECT_SHA: ${{ matrix.sha }}
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash harness/.github/ci/verify.sh subject

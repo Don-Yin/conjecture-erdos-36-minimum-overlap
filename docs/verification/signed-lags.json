@@ -1,0 +1,13 @@
+{
+  "cells": 18816,
+  "lags_checked": 37631,
+  "signed_lags_at_maximum": [
+    -4476
+  ],
+  "shifts_at_maximum": [
+    "-373/784"
+  ],
+  "integer_maximum": "1008550115594036895",
+  "normalized_peak": "336183371864678965/882705526964617216",
+  "all_signed_sums_sha256": "25c5039374771f6878e60d78aca5f5eb7c08101c26f05c844b4b0698e3052c37"
+}

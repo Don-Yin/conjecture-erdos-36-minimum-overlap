@@ -1,5 +1,7 @@
 # Reproduce the 18,816-cell witness
 
+The [Linux verification workflow](../.github/workflows/verify.yml) checks the v1.1.0 tag and the main-branch commit in separate fresh jobs. [Run history](https://github.com/Don-Yin/conjecture-erdos-36-minimum-overlap/actions/workflows/verify.yml).
+
 ## Score the published heights
 
 From the repository root, run [J. P. Samar’s unchanged verifier](../scripts/verify.py) with Python 3 (standard library only):
@@ -17,6 +19,18 @@ python3 scripts/verify.py data/pr429.json --negative-controls
 | Ancestor: [Samar’s #429](https://doi.org/10.5281/zenodo.24597886) | 37,632 | 0.3808556354300092643 | [#429](verification/pr429.log) |
 
 Samar’s program checks mass, height bounds and all signed lags by packed integer multiplication. Its output `k=14339` is a zero-based convolution index, not a positive shift: the signed lag is `14339 − (18816 − 1) = −4476` cells. It sums products directly at that lag and rejects three corruptions: incorrect mass, an out-of-range height and a false bound. The Rust checker below uses a direct integer sum at **every** lag.
+
+## Blind check of every signed shift
+
+An independent AI reviewer received only `N`, `denominator` and `values` from the v1.1.0 certificate, without the claimed peak, scores or repository programs. It wrote two direct sums: one with arbitrary-precision integers in Node and one with 128-bit integers in C. They agreed at every signed shift. With the usual convention that a positive shift moves the complement to the right, the sole maximizing lag is −4,476. The real overlap interpolates linearly between grid shifts. The exact peak of this profile bounds the discrete limsup; it does not give the unknown optimal value or a claim about every finite partition.
+
+To repeat the all-pairs integer sum with Node 20 or newer (no packages):
+
+```sh
+node scripts/recheck-signed-lags.mjs certificates/refined.json
+```
+
+The [numeric receipt](verification/signed-lags.json) includes a SHA-256 digest of all 37,631 integer sums in ascending signed-lag order, one `lag sum` pair per line. The [short checker](../scripts/recheck-signed-lags.mjs) computes the peak before it looks at the claimed fraction, and also works if that field is removed.
 
 ## Rebuild from v1.0.0
 
