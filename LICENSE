@@ -13,4 +13,7 @@ Upstream material — retain its own licenses and notices
 - J. P. Samar's data/pr429.json and scripts/verify.py retain the MIT License (data/LICENSE-jsamar). The v1.0.0 seed in data/v1.0.0.json derives from Samar's heights. The transfers in data/accepted-transfers.json, refined witness in certificates/refined.json, scores in certificates/audit.json and encoding in lean/Overlap/Data.lean derive from that seed. Keep Samar's notice with the derived material and retain the earlier notices in data/LICENSE-Kirschenman and data/LICENSE-Atris. CC-BY-4.0 on the presentation does not relicense the plotted data.
 - Dependencies, fonts, third-party artwork and trademarks are not licensed by Don here. The supplied images are raster files, not font software. These notices do not claim exclusive rights in mathematical facts.
 
+Computational bounds supplement on main
+Don's original verification software in certificates/computational-bounds/ is Apache-2.0. Don's original text and independently authored data in the supplement are CC-BY-4.0. The refined upper witness retains the inherited notices listed above; the new certification and scores do not relicense its upstream heights.
+
 See docs/license-audit.md for file-level credits and source links.

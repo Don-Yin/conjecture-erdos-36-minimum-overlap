@@ -1,0 +1,38 @@
+{
+  "status": "RIGOROUS GLOBAL LOWER BOUND. Entire old tree covered; no new subdivisions. Uses the already verified per-leaf .38066 weighted inequalities (not merely the scalar old lower bound).",
+  "source_sha256": "8676aa1607980b8ed093d4ccc17c99fc6f70f053f0508886b8e3db00fb6a8f0a",
+  "price_rows_sha256": "5b33728de58d7967bc151234ff98ccd31f4e29d434f036639149a84de7f27ace",
+  "old_target": "19033/50000",
+  "strict_lower_bound_exact": "107210829506742847246306565814/281640686809133879364013671875",
+  "lower_floor_14_places": "38066527504031",
+  "lower_floor_9_places": "380665275",
+  "total_leaves": 7822,
+  "covered_by_old_verified_margin_positive_only": 7408,
+  "fresh_Arb_numerator_leaves": 414,
+  "new_splits": 0,
+  "selection_ceiling": "3806653/10000000",
+  "limiter": {
+    "path": "001000000000000011110100111011101111100101010001010110111000001111010",
+    "U": "288403766898684203/288230376151711744",
+    "D": "118515396195537/9223372036854775808",
+    "fresh_margin_lower": "193434247/500000000000000",
+    "formula": "(H0*U + margin)/(U-D)"
+  },
+  "source_iv_replay_log_sha256": {
+    "full-066.iv-part0.log": "1922c0c52546046121ae193e48e35ed38e19397374edaf83347380231f83e905",
+    "full-066.iv-part1.log": "107de4e2245185c6482e773c5c0120ff1466f6a5e4c7b27df1d86b1c64853426"
+  },
+  "margin_receipts_sha256": {
+    "margin-0-of-8.json": "d7a66363599b0b93a876b17897b850b5e2c23c7efea5d39fdc935e33c0464cba",
+    "margin-1-of-8.json": "baebdef537a78ad26bb0b85f22e9bb6d64c1a3667feba0de9d92950db360747e",
+    "margin-2-of-8.json": "38456902ea9fd3302a744f4b462596bc7fa3777b8e8ca8c05aade92695e0549a",
+    "margin-3-of-8.json": "c260c7d7a57cc5789ab2a8712194c534f594e6fbee6978418b6797af059383b4",
+    "margin-4-of-8.json": "6dc92adeb35a0957e4361a69b6576608bbbaad1bd04d347b53a2ad5f33c4c778",
+    "margin-5-of-8.json": "342f6650b568ee555d04da5cb97fd9ac846386446858b868a933b7f49bc56f6b",
+    "margin-6-of-8.json": "739abe10af256caf3a63a27be3714bfa01525e0b7036abe31b0c3a2019e96d5b",
+    "margin-7-of-8.json": "03e3bd377b269f9062aa1e182c42fa71542fb0c54359d024585e3ca0eb792180"
+  },
+  "limitations": "No exact optimality, no change to upper bound, no Lean statement. Second independent coverage for the new bound is not implied by the two old replays.",
+  "all_price_rows_identical_in_pure_int64_replay": true,
+  "global_lower_decimal_down_14": "0.38066527504031"
+}

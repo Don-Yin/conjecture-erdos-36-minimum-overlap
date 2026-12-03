@@ -17,6 +17,10 @@ The [license by material](../LICENSE) applies [Apache-2.0](../LICENSES/Apache-2.
 
 The two upstream Apache license files, all three MIT notices, Samar's input and his verifier match their pinned upstream bytes. The SHA-256 digests of the last two are `6774603bb6bfad95afab6b4b35c26acafa6fbccdfc0bd5c58513ca686eea2bb3` and `d89cd7029ce3d0ad81e493ac876d5e7402c6c46287d5ec7396b4157103be1405`, respectively.
 
+## Computational supplement on main
+
+The [computational supplement](computational-bounds.md) adds Don's original replay code (Apache-2.0), original explanation and independently authored lower-certificate data (CC-BY-4.0). The upper witness is a further refinement, not a relicensing of ancestral heights. Keep the Samar, Kirschenman and Atris notices linked above. The supplement does not change the release, its DOI, or the witness used by the Lean proof and animation.
+
 ## Text and animation
 
 Credit Don for the original README, [proof](proof.md), [reproduction guide](reproduction.md) and [overlap animation](assets/overlapbelowbound.gif). When sharing these under CC-BY-4.0, retain attribution and the source and [license link](https://creativecommons.org/licenses/by/4.0/), and indicate any changes. The animation draws the refined witness and its translated complement: credit the data sources above as well. The [icon](figures/logo/icon.png), [banner](figures/logo/banner.png) and [share image](figures/logo/socialpreview.png) retain the diagram from v1.0.0.

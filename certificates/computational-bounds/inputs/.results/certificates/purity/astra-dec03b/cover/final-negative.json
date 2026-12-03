@@ -1,0 +1,6 @@
+{
+ "negative": "REJECTED: invalid signed ray or nonpositive weight",
+ "missing-child": "REJECTED: missing or extra necessary child",
+ "raise-bound": "REJECTED: global minimum, coverage or target count mismatch",
+ "overstate-count": "REJECTED: global minimum, coverage or target count mismatch"
+}

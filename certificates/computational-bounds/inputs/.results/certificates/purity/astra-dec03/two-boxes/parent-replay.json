@@ -1,0 +1,19 @@
+{
+  "verdict": "GLOBAL VERIFIED",
+  "fresh_delta": true,
+  "old_rows_held_fixed": 7820,
+  "parent_count": 2,
+  "child_count": 4,
+  "partition_size": 7824,
+  "small_target_short_witnesses_supplemented": 115,
+  "small_old_donors_used_by_delta": 96,
+  "direct_seed_witnesses_in_supplement": 14,
+  "standalone_witnesses_replayed": 1,
+  "minimum_child": "554382150896384663888770476038377812495580260812818743296/1456336072677337391545105544956070698540989759514126426815",
+  "minimum_original_index": 3510,
+  "minimum_original_path": "00100000000000100110000010001110011111000101",
+  "exact_bound": "171500806279029051411018977/450524745970519901074218750",
+  "floor14": 38066900389585,
+  "strict_gain_over_0.380669": "56165670758047910389/14416791871056636834375000000",
+  "seconds": 56.9136
+}
