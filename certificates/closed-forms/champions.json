@@ -1,0 +1,161 @@
+{
+  "problem": "Erdos #36 minimum overlap on [-1, 1]: 0 <= f <= 1, int_{-1}^1 f = 1, R_f(s) = int f(x)(1_{[-1,1]} - f)(x-s) dx, V(f) = sup_s R_f(s)",
+  "public_benchmarks": {
+    "tent_sqrt6_exact": "7/18",
+    "haugland_1996_21step_approx": "0.382002",
+    "symmetric_unimodal_lower_exact": "5727318509469589/15000000000000000",
+    "haugland_2016_15step_upper": "0.38153155",
+    "repo_computational_upper_ceil18": "0.380855618001758686"
+  },
+  "entries": [
+    {
+      "id": "quad-0",
+      "kind": "poly-0",
+      "dof": 0,
+      "desc": "f(x) = (3/4)(1 - x^2), smooth quadratic on [-1, 1]; exact V = 2/5"
+    },
+    {
+      "id": "power-cont-0",
+      "kind": "power-zt",
+      "dof": 0,
+      "a": "1",
+      "c": "5/6",
+      "b_scale": "5/6",
+      "p_num": 3,
+      "p_den": 2,
+      "target_margin": "1/100000",
+      "desc": "f(x) = (5/6)(1 - |x|^(3/2)), continuous 0-parameter power on [-1, 1] below 7/18"
+    },
+    {
+      "id": "cubic-cont-0",
+      "kind": "odd-cubic",
+      "dof": 0,
+      "c": "3/16",
+      "desc": "f(x) = 1/2 - (5u + 3u^3)/16 with u = 2|x| - 1, continuous rational cubic on [-1, 1]"
+    },
+    {
+      "id": "zt-lin-4-5",
+      "kind": "zt-linear",
+      "dof": 0,
+      "a": "4/5",
+      "b": "2/3",
+      "desc": "f(x) = (107/120 - (2/3)|x|) 1_{|x|<=4/5}, exact rational peak 83107/216000"
+    },
+    {
+      "id": "zt-lin-5-6-rat",
+      "kind": "zt-linear",
+      "dof": 0,
+      "a": "5/6",
+      "b": "88/125",
+      "desc": "f(x) = (67/75 - (88/125)|x|) 1_{|x|<=5/6}, exact rational peak 972491/2531250"
+    },
+    {
+      "id": "zt-lin-5-6-opt",
+      "kind": "zt-linear-sqrt",
+      "dof": 1,
+      "a": "5/6",
+      "desc": "f(x) = ((103 + (5/4)sqrt(4110))/205 - ((3sqrt(4110) - 48)/205)|x|) 1_{|x|<=5/6}, exact quadratic peak"
+    },
+    {
+      "id": "power-zt-0",
+      "kind": "power-zt",
+      "dof": 0,
+      "a": "4/5",
+      "c": "1",
+      "b_scale": "5/8",
+      "p_num": 2,
+      "p_den": 3,
+      "target_margin": "1/100000",
+      "desc": "f(x) = (1 - (5/8)|5x/4|^(2/3)) 1_{|x|<=4/5}, zero-tailed 0-parameter power"
+    },
+    {
+      "id": "zt-cos-3",
+      "kind": "zt-cos",
+      "dof": 4,
+      "a": "828/1000",
+      "amps": [
+        "2451/10000",
+        "391/10000",
+        "321/10000"
+      ],
+      "desc": "Zero-tailed 3-harmonic cosine baseline on [-0.828, 0.828] (4 parameters)"
+    },
+    {
+      "id": "poisson-4p-d4",
+      "kind": "poisson",
+      "dof": 4,
+      "a": "33/40",
+      "a1": "2482/10000",
+      "a2": "309/10000",
+      "a3": "401/10000",
+      "lam": "676/10000",
+      "desc": "4-parameter (fixed a = 33/40) rational-trig Poisson wave-packet strictly below the symmetric unimodal barrier"
+    },
+    {
+      "id": "poisson-5p-d3",
+      "kind": "poisson",
+      "dof": 5,
+      "a": "826/1000",
+      "a1": "249/1000",
+      "a2": "31/1000",
+      "a3": "41/1000",
+      "lam": "69/1000",
+      "desc": "5 three-digit decimals rational-trig Poisson wave-packet strictly below the symmetric unimodal barrier"
+    },
+    {
+      "id": "poisson-5p-d5",
+      "kind": "poisson",
+      "dof": 5,
+      "a": "82612/100000",
+      "a1": "24909/100000",
+      "a2": "3068/100000",
+      "a3": "4150/100000",
+      "lam": "6911/100000",
+      "desc": "5-parameter rational-trig Poisson wave-packet 1.09e-4 below the symmetric unimodal barrier"
+    },
+    {
+      "id": "zt-cos-10",
+      "kind": "zt-cos",
+      "dof": 11,
+      "a": "8257/10000",
+      "amps": [
+        "2524/10000",
+        "274/10000",
+        "510/10000",
+        "-165/10000",
+        "358/10000",
+        "-707/10000",
+        "1364/10000",
+        "-561/10000",
+        "45/10000",
+        "-94/10000"
+      ],
+      "desc": "Zero-tailed 10-harmonic cosine on [-0.8257, 0.8257] (11 four-decimal parameters), below Haugland 2016 15-step"
+    },
+    {
+      "id": "zt-cos-16",
+      "kind": "zt-cos",
+      "dof": 17,
+      "a": "8286/10000",
+      "amps": [
+        "2561/10000",
+        "331/10000",
+        "543/10000",
+        "-164/10000",
+        "405/10000",
+        "-752/10000",
+        "1440/10000",
+        "-633/10000",
+        "-4/10000",
+        "-94/10000",
+        "-318/10000",
+        "-189/10000",
+        "-145/10000",
+        "-44/10000",
+        "4/10000",
+        "-3/10000"
+      ],
+      "desc": "Zero-tailed 16-harmonic cosine on [-0.8286, 0.8286] (17 four-decimal parameters)"
+    }
+  ]
+}

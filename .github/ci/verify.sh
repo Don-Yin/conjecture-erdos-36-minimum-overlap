@@ -93,6 +93,11 @@ grep -E '^[0-9a-f]{64}  ' docs/verification/regeneration.log | sha256sum -c -
 if [ -f scripts/recheck-signed-lags.mjs ]; then
   node scripts/recheck-signed-lags.mjs certificates/refined.json | cmp - docs/verification/signed-lags.json
 fi
+# Added after v1.1.0: pure-stdlib exact checks for the closed-form supplement.
+if [ -f certificates/closed-forms/verify.py ]; then
+  python3 -B certificates/closed-forms/verify.py --stdlib-only --negative-controls \
+    --check-receipt certificates/closed-forms/receipt.json
+fi
 # Added after v1.1.0: the same proof compiled against the unmodified upstream statement of
 # the problem, as a new project outside the checkout. That project compiles every source
 # again. Nothing built from the checkout goes there: that build is deleted first. Only the

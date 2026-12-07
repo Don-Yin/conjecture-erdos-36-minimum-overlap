@@ -1,0 +1,242 @@
+{
+  "status": "UPPER BOUNDS ONLY for C (exact constant unknown); certified all-real-axis peaks plus exact symmetric unimodal lower bound",
+  "mode": "full",
+  "sha256": {
+    "champions.json": "3535b918e3a2a5daffaa4e66f258f3d85109063a08948c6b030bdfa420c6cf3e",
+    "symmetric-unimodal-lower.json": "a4753bd80a60f081dd69ae1ff9f0c00d4764d6f137180fafeb15cefdf6d4c4ab"
+  },
+  "public_benchmarks": {
+    "tent_sqrt6_exact": "7/18",
+    "haugland_1996_21step_approx": "0.382002",
+    "symmetric_unimodal_lower_exact": "5727318509469589/15000000000000000",
+    "haugland_2016_15step_upper": "0.38153155",
+    "repo_computational_upper_ceil18": "0.380855618001758686"
+  },
+  "symmetric_unimodal_lower": {
+    "class": "symmetric unimodal (even, nonincreasing on [0, 1])",
+    "n": 96,
+    "critical_nodes": [
+      0,
+      19
+    ],
+    "grid_exact": "3818880681745351/10000000000000000",
+    "transfer_cost_exact": "128321683/1920000000000",
+    "bound_exact": "5727318509469589/15000000000000000",
+    "bound_floor18": "0.381821233964639266"
+  },
+  "n_certified": 13,
+  "results": [
+    {
+      "id": "quad-0",
+      "dof": 0,
+      "method": "exact-rational-polynomial",
+      "peak_exact": "2/5",
+      "peak_lower18": "0.400000000000000000",
+      "peak_upper18": "0.400000000000000000",
+      "s_peak": "0",
+      "box_range": [
+        "0",
+        "3/4"
+      ],
+      "quad_check_max_err": 2.220446049250313e-16,
+      "desc": "f(x) = (3/4)(1 - x^2), smooth quadratic on [-1, 1]; exact V = 2/5"
+    },
+    {
+      "id": "power-cont-0",
+      "dof": 0,
+      "method": "arb-analyticity-safe-lipschitz-bnb",
+      "lipschitz_exact": "5/3",
+      "peak_lower18": "0.388296559943177574",
+      "peak_upper18": "0.388306547732272826",
+      "envelope_width": 9.987789095250977e-06,
+      "s_peak": "0.4838968913",
+      "box_range": [
+        "0",
+        "5/6"
+      ],
+      "R0_exact": "3/8",
+      "arb_evals": 5502,
+      "quad_check_max_err": 6.478528824516161e-11,
+      "desc": "f(x) = (5/6)(1 - |x|^(3/2)), continuous 0-parameter power on [-1, 1] below 7/18"
+    },
+    {
+      "id": "cubic-cont-0",
+      "dof": 0,
+      "method": "exact-rational-polynomial",
+      "peak_lower18": "0.386517979762790915",
+      "peak_upper18": "0.386517979762790916",
+      "s_peak": "0.435798801047",
+      "box_range": [
+        "0",
+        "1"
+      ],
+      "quad_check_max_err": 2.220446049250313e-16,
+      "desc": "f(x) = 1/2 - (5u + 3u^3)/16 with u = 2|x| - 1, continuous rational cubic on [-1, 1]"
+    },
+    {
+      "id": "zt-lin-4-5",
+      "dof": 0,
+      "method": "exact-rational-piecewise-cubic",
+      "peak_exact": "83107/216000",
+      "peak_lower18": "0.384754629629629629",
+      "peak_upper18": "0.384754629629629630",
+      "s_peak": "1/5",
+      "box_range": [
+        "0.358333",
+        "0.891667"
+      ],
+      "quad_check_max_err": 5.551115123125783e-17,
+      "desc": "f(x) = (107/120 - (2/3)|x|) 1_{|x|<=4/5}, exact rational peak 83107/216000"
+    },
+    {
+      "id": "zt-lin-5-6-rat",
+      "dof": 0,
+      "method": "exact-rational-piecewise-cubic",
+      "peak_exact": "972491/2531250",
+      "peak_lower18": "0.384193975308641975",
+      "peak_upper18": "0.384193975308641976",
+      "s_peak": "1/6",
+      "box_range": [
+        "0.306667",
+        "0.893333"
+      ],
+      "quad_check_max_err": 0.0,
+      "desc": "f(x) = (67/75 - (88/125)|x|) 1_{|x|<=5/6}, exact rational peak 972491/2531250"
+    },
+    {
+      "id": "zt-lin-5-6-opt",
+      "dof": 1,
+      "method": "exact-rational-piecewise-cubic",
+      "peak_exact": "2548567/6051600 - 218*sqrt(4110)/378225",
+      "peak_lower18": "0.384188284987911807",
+      "peak_upper18": "0.384188284987911808",
+      "s_peak": "1/6",
+      "box_range": [
+        "0.306651",
+        "0.893349"
+      ],
+      "quad_check_max_err": 5.551115123125783e-17,
+      "desc": "f(x) = ((103 + (5/4)sqrt(4110))/205 - ((3sqrt(4110) - 48)/205)|x|) 1_{|x|<=5/6}, exact quadratic peak"
+    },
+    {
+      "id": "power-zt-0",
+      "dof": 0,
+      "method": "arb-analyticity-safe-lipschitz-bnb",
+      "lipschitz_exact": "2",
+      "peak_lower18": "0.383499578398154719",
+      "peak_upper18": "0.383509562597345880",
+      "envelope_width": 9.984199191159924e-06,
+      "s_peak": "0.5563980103",
+      "box_range": [
+        "3/8",
+        "1"
+      ],
+      "R0_exact": "93/280",
+      "arb_evals": 10830,
+      "quad_check_max_err": 6.224480897376594e-08,
+      "desc": "f(x) = (1 - (5/8)|5x/4|^(2/3)) 1_{|x|<=4/5}, zero-tailed 0-parameter power"
+    },
+    {
+      "id": "zt-cos-3",
+      "dof": 4,
+      "method": "arb-bnb-exact-trig",
+      "peak_lower18": "0.382637822551127550",
+      "peak_upper18": "0.382637822551127551",
+      "envelope_width": 2.0662986635548023e-40,
+      "s_peak": "0.1720000000",
+      "box_range_certified": [
+        0.287565,
+        0.920165
+      ],
+      "box_steps": 1,
+      "bnb_steps": 288,
+      "quad_check_max_err": 1.5733468415159435e-18,
+      "desc": "Zero-tailed 3-harmonic cosine baseline on [-0.828, 0.828] (4 parameters)"
+    },
+    {
+      "id": "poisson-4p-d4",
+      "dof": 4,
+      "method": "arb-bnb-exact-trig-with-tail-bound",
+      "peak_lower18": "0.381810825220676022",
+      "peak_upper18": "0.381810825221590450",
+      "envelope_width": 9.144269908183112e-13,
+      "s_peak": "0.2799177475",
+      "box_range_certified": [
+        0.025241,
+        0.992254
+      ],
+      "box_steps": 19,
+      "bnb_steps": 944,
+      "quad_check_max_err": 5.327978754009769e-17,
+      "desc": "4-parameter (fixed a = 33/40) rational-trig Poisson wave-packet strictly below the symmetric unimodal barrier"
+    },
+    {
+      "id": "poisson-5p-d3",
+      "dof": 5,
+      "method": "arb-bnb-exact-trig-with-tail-bound",
+      "peak_lower18": "0.381774918340318309",
+      "peak_upper18": "0.381774918341317461",
+      "envelope_width": 9.991513549428632e-13,
+      "s_peak": "0.6096918971",
+      "box_range_certified": [
+        0.017289,
+        0.994708
+      ],
+      "box_steps": 19,
+      "bnb_steps": 884,
+      "quad_check_max_err": 5.4474996108794047e-17,
+      "desc": "5 three-digit decimals rational-trig Poisson wave-packet strictly below the symmetric unimodal barrier"
+    },
+    {
+      "id": "poisson-5p-d5",
+      "dof": 5,
+      "method": "arb-bnb-exact-trig-with-tail-bound",
+      "peak_lower18": "0.381712559099949352",
+      "peak_upper18": "0.381712559100913810",
+      "envelope_width": 9.644568064550284e-13,
+      "s_peak": "0.3132418680",
+      "box_range_certified": [
+        0.016505,
+        0.994999
+      ],
+      "box_steps": 19,
+      "bnb_steps": 1342,
+      "quad_check_max_err": 5.455872395063863e-17,
+      "desc": "5-parameter rational-trig Poisson wave-packet 1.09e-4 below the symmetric unimodal barrier"
+    },
+    {
+      "id": "zt-cos-10",
+      "dof": 11,
+      "method": "arb-bnb-exact-trig",
+      "peak_lower18": "0.381520890470408538",
+      "peak_upper18": "0.381520890471222810",
+      "envelope_width": 8.142709266566266e-13,
+      "s_peak": "0.7996761378",
+      "box_range_certified": [
+        1.5e-05,
+        0.994127
+      ],
+      "box_steps": 33,
+      "bnb_steps": 800,
+      "quad_check_max_err": 7.930414474425639e-17,
+      "desc": "Zero-tailed 10-harmonic cosine on [-0.8257, 0.8257] (11 four-decimal parameters), below Haugland 2016 15-step"
+    },
+    {
+      "id": "zt-cos-16",
+      "dof": 17,
+      "method": "arb-bnb-exact-trig",
+      "peak_lower18": "0.381305451240569206",
+      "peak_upper18": "0.381305451241469969",
+      "envelope_width": 9.00761818560678e-13,
+      "s_peak": "0.6066538604",
+      "box_range_certified": [
+        2e-06,
+        0.999732
+      ],
+      "box_steps": 131,
+      "bnb_steps": 2458,
+      "quad_check_max_err": 6.985853082062755e-17,
+      "desc": "Zero-tailed 16-harmonic cosine on [-0.8286, 0.8286] (17 four-decimal parameters)"
+    }
+  ]
+}

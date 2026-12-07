@@ -16,4 +16,7 @@ Upstream material — retain its own licenses and notices
 Computational bounds supplement on main
 Don's original verification software in certificates/computational-bounds/ is Apache-2.0. Don's original text and independently authored data in the supplement are CC-BY-4.0. The refined upper witness retains the inherited notices listed above; the new certification and scores do not relicense its upstream heights.
 
+Closed-form supplement on main
+Don's original verification software in certificates/closed-forms/ is Apache-2.0. Don's original text in docs/closed-forms.md, figure in docs/figures/closed-forms/, and independently authored closed-form parameters and symmetric unimodal certificate data in certificates/closed-forms/ are CC-BY-4.0.
+
 See docs/license-audit.md for file-level credits and source links.

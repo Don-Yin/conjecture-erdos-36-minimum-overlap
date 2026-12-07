@@ -16,6 +16,7 @@ python3 scripts/verify.py certificates/refined.json --negative-controls
 | Read more | |
 | --- | --- |
 | [New bounds and replay](docs/computational-bounds.md) | Recompute the rational lower certificate and the single-profile upper certificate. |
+| [Closed-form upper bounds](docs/closed-forms.md) | 4- and 5-parameter rational-trigonometric profiles below the symmetric unimodal barrier, plus zero-tailed cosine and power bounds. |
 | [Earlier Lean proof](docs/proof.md) | The previous exact upper bound, 336183371864678965 / 882705526964617216, and the continuous–discrete bridge. |
 | [Construction and reproduction](docs/reproduction.md) | Run Samar’s integer scorer and reproduce the witness. |
 | [Exact statements](lean/Audit.lean) | Check the supremum over all real shifts and the discrete limsup bound. |
@@ -26,5 +27,5 @@ python3 scripts/verify.py certificates/refined.json --negative-controls
 
 | Citation and credit | |
 | --- | --- |
-| Archived Lean release | [v1.1.0, DOI 10.5281/zenodo.24632552](https://doi.org/10.5281/zenodo.24632552); the new supplement is on `main`. |
+| Archived Lean release | [v1.1.0, DOI 10.5281/zenodo.24632552](https://doi.org/10.5281/zenodo.24632552); the computational and closed-form supplements are on `main`. |
 | Attribution | Don; [upstream witnesses, proof, and licences](docs/license-audit.md). AI tools assisted with search and verification. |

@@ -21,10 +21,14 @@ The two upstream Apache license files, all three MIT notices, Samar's input and 
 
 The [computational supplement](computational-bounds.md) adds Don's original replay code (Apache-2.0), original explanation and independently authored lower-certificate data (CC-BY-4.0). The upper witness is a further refinement, not a relicensing of ancestral heights. Keep the Samar, Kirschenman and Atris notices linked above. The supplement does not change the release, its DOI, or the witness used by the Lean proof and animation.
 
+## Closed-form supplement on main
+
+The [closed-form supplement](closed-forms.md) adds Don's original verification code in [`certificates/closed-forms/`](../certificates/closed-forms/) (Apache-2.0), together with his original explanation, figure in [`docs/figures/closed-forms/`](figures/closed-forms/), independently authored closed-form parameters (`champions.json`), deterministic verification receipt (`receipt.json`), and independently authored symmetric unimodal lower-bound certificate (`symmetric-unimodal-lower.json`) under CC-BY-4.0. None of these profiles derive from Samar, Kirschenman, Hallllllll, or Atris Labs witness heights. The supplement does not change `v1.1.0`, its DOI, or the Lean proof and animation.
+
 ## Text and animation
 
 Credit Don for the original README, [proof](proof.md), [reproduction guide](reproduction.md) and [overlap animation](assets/overlapbelowbound.gif). When sharing these under CC-BY-4.0, retain attribution and the source and [license link](https://creativecommons.org/licenses/by/4.0/), and indicate any changes. The animation draws the refined witness and its translated complement: credit the data sources above as well. The [icon](figures/logo/icon.png), [banner](figures/logo/banner.png) and [share image](figures/logo/socialpreview.png) retain the diagram from v1.0.0.
 
 The animation renderer requests Helvetica for its labels. The GIF and PNGs contain pixels, not font software; the exact fonts used for every glyph and the share-image lettering are not established by those files. The artwork grant does not cover font files, third-party layers or trademarks. Private rendering sources are not part of this package.
 
-Lean, Mathlib, NumPy and SciPy are installed separately; the Rust lockfile contains no crate source. Dependency licenses remain unchanged. Reassess notices if distributing binaries or dependency caches.
+Lean, Mathlib, NumPy, SciPy, `python-flint` and `gmpy2` are installed separately; the Rust lockfile contains no crate source. Dependency licenses remain unchanged. Reassess notices if distributing binaries or dependency caches.
